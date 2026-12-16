@@ -25,11 +25,27 @@ export default function TodoItem(props: ItemProps) {
 
     const handleKeyDown = async (e: KeyboardEvent<HTMLInputElement>) => {
         if (e.key === "Enter") {
+            if (title.length === 0) {
+                setEdit(false);
+                setTitle(props.title);
+                return;
+            }
+
             handleSave();
         } else if (e.key === "Escape") {
             setTitle(props.title);
             setEdit(false);
         }
+    };
+
+    const handleBlur = async () => {
+        if (title.length === 0) {
+            setEdit(false);
+            setTitle(props.title);
+            return;
+        }
+
+        handleSave();
     };
 
     return (
@@ -43,20 +59,25 @@ export default function TodoItem(props: ItemProps) {
                     }
                 ></Checkbox>
                 <div className="flex flex-row items-center">
-                    <span className="mr-2 text-sm font-light text-gray-400">
-                        {props.id}
-                    </span>
-                    <CardTitle onDoubleClick={() => setEdit(true)}>
+                    <CardTitle
+                        className="flex flex-row items-center"
+                        onDoubleClick={() => setEdit(true)}
+                    >
+                        <span className="mr-2 text-sm font-light text-gray-400">
+                            {props.id}
+                        </span>
                         {edit === false ? (
-                            title
+                            <span className="cursor-text select-none">
+                                {title}
+                            </span>
                         ) : (
                             <Input
                                 autoFocus
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
-                                onBlur={handleSave}
+                                onBlur={handleBlur}
                                 onKeyDown={handleKeyDown}
-                                className="border-0 shadow-none focus-visible:ring-0"
+                                className="md:text-md h-8 rounded-none border-0 px-0 shadow-none focus-visible:ring-0"
                             />
                         )}
                     </CardTitle>
@@ -68,7 +89,7 @@ export default function TodoItem(props: ItemProps) {
                         size="icon"
                         onClick={() => setEdit(true)}
                     >
-                        <Pen />
+                        <Pen className="text-gray-400" />
                     </Button>
                     <Button
                         className="hover:cursor-pointer"
@@ -76,7 +97,7 @@ export default function TodoItem(props: ItemProps) {
                         size="icon"
                         onClick={() => deleteTodo(props.id)}
                     >
-                        <Trash />
+                        <Trash className="text-gray-400" />
                     </Button>
                 </div>
             </CardContent>

@@ -10,19 +10,19 @@ export default function TodoCreate() {
     const [creating, setCreating] = useState<boolean>(false);
     const [title, setTitle] = useState<string>("");
 
-    const handleBlur = () => {
+    const handleBlur = async () => {
         setCreating(false);
         if (title.length === 0) return;
 
+        await createTodo(title);
         setTitle("");
-        createTodo(title);
     };
 
-    const handleKeydown = (e: KeyboardEvent<HTMLInputElement>) => {
+    const handleKeydown = async (e: KeyboardEvent<HTMLInputElement>) => {
         if (title.length === 0) return;
 
         if (e.key === "Enter") {
-            createTodo(title);
+            await createTodo(title);
             setTitle("");
             setCreating(false);
             setCreating(true);
@@ -33,18 +33,18 @@ export default function TodoCreate() {
     };
 
     return creating ? (
-        <Card className="mb-2 lg:min-w-xl">
+        <Card className="mb-2 -outline-offset-1 outline-gray-300 outline-dashed lg:min-w-xl">
             <CardContent className="flex flex-row items-center gap-2">
                 <Checkbox checked={false}></Checkbox>
                 <div className="flex flex-row items-center">
                     <CardTitle>
                         <Input
-                            className="border-0 shadow-none focus-visible:ring-0"
                             autoFocus
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             onBlur={handleBlur}
                             onKeyDown={handleKeydown}
+                            className="md:text-md h-8 rounded-none border-0 px-0 shadow-none focus-visible:ring-0"
                         />
                     </CardTitle>
                 </div>
@@ -56,10 +56,15 @@ export default function TodoCreate() {
             className="mb-2 h-16 cursor-text justify-center border-0 bg-gray-200 opacity-30 -outline-offset-1 outline-gray-300 outline-dashed lg:min-w-xl"
         >
             <CardContent className="flex flex-row items-center gap-2">
-                <Checkbox checked={false}></Checkbox>
+                <Checkbox
+                    checked={false}
+                    className="border-2 border-gray-400"
+                ></Checkbox>
                 <div className="flex flex-row items-center">
                     <CardTitle>
-                        <span>Click to create a new todo</span>
+                        <span className="font-gray-400 font-light">
+                            Click to create a new todo
+                        </span>
                     </CardTitle>
                 </div>
             </CardContent>
