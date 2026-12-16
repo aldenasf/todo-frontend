@@ -15,7 +15,7 @@ export type Todo = {
 }
 
 export async function getTodos(): Promise<Todo[]> {
-    const response = (await fetch(BASE_URL + "/todo", {
+    const response = (await fetch(BASE_URL + "/todo?sortBy=created_at&order=desc", {
         method: "GET",
         headers: {
             "Content-Type": "application/json"
