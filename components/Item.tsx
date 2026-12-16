@@ -5,7 +5,7 @@ import { Card, CardContent, CardTitle } from "./ui/card";
 import { Checkbox } from "./ui/checkbox";
 import { Button } from "./ui/button";
 import { Pen, Trash } from "lucide-react";
-import { useState } from "react";
+import { KeyboardEvent, useState } from "react";
 import { Input } from "./ui/input";
 
 type ItemProps = {
@@ -18,6 +18,20 @@ export default function Item(props: ItemProps) {
     const [edit, setEdit] = useState<boolean>(false);
     const [title, setTitle] = useState<string>(props.title);
 
+    const handleSave = async () => {
+        await editTodo(props.id, title);
+        setEdit(false);
+    }
+
+    const handleKeyDown = async (e: KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === "Enter") {
+            handleSave()
+        } else if (e.key === "Escape") {
+            setTitle(props.title);
+            setEdit(false);
+        }
+    }
+
 	return (
         <Card className="mb-2 lg:min-w-xl">
             <CardContent className="flex flex-row gap-2 items-center">
@@ -28,10 +42,13 @@ export default function Item(props: ItemProps) {
                     {
                         edit === false 
                             ? title
-                            : <Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} onBlur={async (e) => {
-                                await editTodo(props.id, e.target.value);
-                                setEdit(false);
-                            }} />
+                            : <Input
+                                autoFocus
+                                value={title}
+                                onChange={(e) => setTitle(e.target.value)}
+                                onBlur={handleSave}
+                                onKeyDown={handleKeyDown}
+                            />
                     }
                     </CardTitle>
                 </div>
