@@ -1,8 +1,10 @@
 "use client";
 
-import { updateTodo } from "@/lib/actions";
+import { updateTodo, deleteTodo } from "@/lib/actions";
 import { Card, CardContent, CardTitle } from "./ui/card";
 import { Checkbox } from "./ui/checkbox";
+import { Button } from "./ui/button";
+import { Pen, Trash } from "lucide-react";
 
 type ItemProps = {
 	id: string;
@@ -15,8 +17,17 @@ export default function Item(props: ItemProps) {
         <Card className="mb-2 lg:min-w-xl">
             <CardContent className="flex flex-row gap-2 items-center">
                 <Checkbox checked={props.completed} onCheckedChange={(value) => updateTodo(props.id, value)}></Checkbox>
-                <div className="flex flex-col">
+                <div className="flex flex-row">
+                    <span className="text-sm text-gray-500 mr-1">{props.id}</span>
                     <CardTitle>{props.title}</CardTitle>
+                </div>
+                <div className="flex flex-row gap-2 ml-auto">
+                    <Button variant="ghost" size="icon">
+                        <Pen />
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={() => deleteTodo(props.id)}>
+                        <Trash />
+                    </Button>
                 </div>
             </CardContent>
         </Card>
