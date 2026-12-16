@@ -1,16 +1,14 @@
-import Item from "@/components/Item";
-import { getTodos } from "@/lib/api";
+import { TodoList } from "@/components/TodoList";
+import { Suspense } from "react";
 
 
-export default async function Home() {
-	const todo = await getTodos()
-	
+export default function Home() {
 	return (
 		<main className="flex justify-center">
 			<div className="flex flex-col">
-				{todo.map((t) => {
-					return <Item {...t} key={t.id}></Item>;
-				})}
+				<Suspense fallback={<div>Loading...</div>}>
+					<TodoList></TodoList>
+				</Suspense>
 			</div>
 		</main>
 	);
