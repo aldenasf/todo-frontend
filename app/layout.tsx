@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 				<header>
 					<Navbar></Navbar>
 				</header>
-				<main>{children}</main>
+				<main className="mt-4">{children}</main>
 			</body>
 		</html>
 	);
