@@ -1,4 +1,4 @@
-const BASE_URL = process.env.API_URL
+const BASE_URL = process.env.API_URL;
 
 export type APIResponse<T> = {
     success: boolean,
@@ -23,10 +23,10 @@ export async function getTodos(): Promise<Todo[]> {
     }))
 
     if (!response.ok) {
-        throw new Error("Failed to fetch todos")
+        throw new Error("Failed to fetch todos");
     }
 
-    const result: APIResponse<Todo[]> = await response.json()
+    const result: APIResponse<Todo[]> = await response.json();
 
-    return result.data ?? []
+    return result.data ?? [];
 }
