@@ -1,11 +1,17 @@
 "use server";
 
 import { getTodos } from "@/lib/api";
-import Item from "./Item";
+import TodoItem from "./TodoItem";
+import TodoCreate from "./TodoCreate";
 
 export async function TodoList() {
-    const todo = await getTodos()
-    return todo.map((t) => {
-        return <Item {...t} key={t.id}></Item>;
-    })
+    const todo = await getTodos();
+    return (
+        <>
+            {todo.map((t) => {
+                return <TodoItem {...t} key={t.id}></TodoItem>;
+            })}
+            <TodoCreate />
+        </>
+    );
 }
