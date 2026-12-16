@@ -38,7 +38,7 @@ export default function Item(props: ItemProps) {
                 <Checkbox className="hover:cursor-pointer" checked={props.completed} onCheckedChange={(value) => updateCompletedTodo(props.id, value)}></Checkbox>
                 <div className="flex flex-row items-center">
                     <span className="text-sm text-gray-500 mr-1">{props.id}</span>
-                    <CardTitle>
+                    <CardTitle onDoubleClick={() => setEdit(true)}>
                     {
                         edit === false 
                             ? title
